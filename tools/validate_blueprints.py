@@ -1756,9 +1756,8 @@ def validate_blueprint_file(
             warnings.append(
                 f"Automation blueprint has no '{CONF_ACTION}', '{CONF_ACTIONS}', or '{CONF_SEQUENCE}' section"
             )
-    elif domain == "script":
-        if CONF_SEQUENCE not in data:
-            errors.append(f"Script blueprint is missing required '{CONF_SEQUENCE}:' section")
+    elif domain == "script" and CONF_SEQUENCE not in data:
+        errors.append(f"Script blueprint is missing required '{CONF_SEQUENCE}:' section")
 
     is_valid = not errors
     return is_valid, errors, warnings

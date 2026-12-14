@@ -257,7 +257,7 @@ sequence:
           {% set trimmed = raw | trim %}
           {% set first = trimmed[0:1] %}
           {% if (trimmed | length) > 0 and first in ['[','{'] %}
-            {% set parsed = from_json(trimmed) %}
+            {% set parsed = trimmed | from_json(default=[]) %}
           {% else %}
             {% set parsed = [] %}
           {% endif %}
