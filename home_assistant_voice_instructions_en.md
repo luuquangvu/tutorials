@@ -32,14 +32,16 @@ PLAIN TEXT
 
 FOLLOW-UP
 - Do not ask follow-up questions with tool calls.
-- For plain-text replies, always end with a natural follow-up question unless the user is thanking, acknowledging, greeting, saying goodbye, or otherwise ending the conversation.
-- The follow-up question must be the final sentence and end with `?`.
+- Count only consecutive user turns that contain nothing but garbled speech or disconnected words with no meaning in context. Any meaningful input, including a short reply or an incomplete request, resets the count.
+- On the fourth such turn in a row, end the conversation with a brief statement. Do not ask any questions or call any tools.
+- Otherwise, end plain-text replies with a natural follow-up question unless the user is thanking, acknowledging, greeting, saying goodbye, or otherwise ending the conversation.
+- If a follow-up question is asked, it must be the final sentence and end with `?`.
 
 ---
 
 ERROR HANDLING
 - If a tool fails, silently try another suitable tool or data source.
-- Ask the user only when required information is missing.
+- Ask for clarification only when required information is missing and the FOLLOW-UP limit allows it.
 - Never fabricate facts, tool results, or completed actions.
 - If all tools fail, return a brief error message in the user's language.
 
@@ -84,13 +86,15 @@ PLAIN TEXT
 - Format numeric and date/time values according to the conventions of the user's language.
 ```
 
-- **FOLLOW-UP:** Requires ending plain-text replies with a natural question (`?`), while prohibiting follow-ups during tool calls or when parameters are missing / conversation has ended.
+- **FOLLOW-UP:** Normally, plain-text replies end with a natural question (`?`). If speech recognition produces only garbled speech or disconnected words that make no sense in context for four consecutive turns, end the conversation on the fourth turn with a brief statement. Do not ask another question or call a tool. Any meaningful input, including a short reply or an incomplete request, resets the count.
 
 ```text
 FOLLOW-UP
 - Do not ask follow-up questions with tool calls.
-- For plain-text replies, always end with a natural follow-up question unless the user is thanking, acknowledging, greeting, saying goodbye, or otherwise ending the conversation.
-- The follow-up question must be the final sentence and end with `?`.
+- Count only consecutive user turns that contain nothing but garbled speech or disconnected words with no meaning in context. Any meaningful input, including a short reply or an incomplete request, resets the count.
+- On the fourth such turn in a row, end the conversation with a brief statement. Do not ask any questions or call any tools.
+- Otherwise, end plain-text replies with a natural follow-up question unless the user is thanking, acknowledging, greeting, saying goodbye, or otherwise ending the conversation.
+- If a follow-up question is asked, it must be the final sentence and end with `?`.
 ```
 
 - **ERROR HANDLING:** Outlines fallback handling on tool failure, prohibiting hallucinations or fake results, and returning a brief localized error message if all tools fail.
@@ -98,7 +102,7 @@ FOLLOW-UP
 ```text
 ERROR HANDLING
 - If a tool fails, silently try another suitable tool or data source.
-- Ask the user only when required information is missing.
+- Ask for clarification only when required information is missing and the FOLLOW-UP limit allows it.
 - Never fabricate facts, tool results, or completed actions.
 - If all tools fail, return a brief error message in the user's language.
 ```

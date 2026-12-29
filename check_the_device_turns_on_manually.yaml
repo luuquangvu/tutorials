@@ -37,7 +37,6 @@ blueprint:
           filter:
             - domain: input_boolean
 mode: restart
-max_exceeded: silent
 variables:
   version: 20251209
 triggers:

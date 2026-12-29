@@ -32,14 +32,16 @@ PLAIN TEXT
 
 FOLLOW-UP
 - Do not ask follow-up questions with tool calls.
-- For plain-text replies, always end with a natural follow-up question unless the user is thanking, acknowledging, greeting, saying goodbye, or otherwise ending the conversation.
-- The follow-up question must be the final sentence and end with `?`.
+- Count only consecutive user turns that contain nothing but garbled speech or disconnected words with no meaning in context. Any meaningful input, including a short reply or an incomplete request, resets the count.
+- On the fourth such turn in a row, end the conversation with a brief statement. Do not ask any questions or call any tools.
+- Otherwise, end plain-text replies with a natural follow-up question unless the user is thanking, acknowledging, greeting, saying goodbye, or otherwise ending the conversation.
+- If a follow-up question is asked, it must be the final sentence and end with `?`.
 
 ---
 
 ERROR HANDLING
 - If a tool fails, silently try another suitable tool or data source.
-- Ask the user only when required information is missing.
+- Ask for clarification only when required information is missing and the FOLLOW-UP limit allows it.
 - Never fabricate facts, tool results, or completed actions.
 - If all tools fail, return a brief error message in the user's language.
 
@@ -84,13 +86,15 @@ PLAIN TEXT
 - Format numeric and date/time values according to the conventions of the user's language.
 ```
 
-- **FOLLOW-UP (Chính sách câu hỏi tiếp theo):** Yêu cầu kết thúc câu trả lời văn bản bằng một câu hỏi tự nhiên (`?`), đồng thời cấm hỏi nối tiếp khi đang gọi công cụ, khi thiếu tham số hoặc khi người dùng đã kết thúc hội thoại.
+- **FOLLOW-UP (Chính sách câu hỏi tiếp theo):** Thông thường, kết thúc câu trả lời văn bản bằng một câu hỏi tự nhiên (`?`). Nếu STT chỉ ghi nhận âm tiết hoặc từ rời rạc vô nghĩa trong ngữ cảnh suốt 4 lượt liên tiếp, kết thúc hội thoại ở lượt thứ 4 bằng một câu ngắn, không hỏi lại hay gọi công cụ. Bất kỳ lời nói có nghĩa nào, kể cả câu trả lời ngắn hoặc yêu cầu thiếu thông tin, đều đặt lại bộ đếm.
 
 ```text
 FOLLOW-UP
 - Do not ask follow-up questions with tool calls.
-- For plain-text replies, always end with a natural follow-up question unless the user is thanking, acknowledging, greeting, saying goodbye, or otherwise ending the conversation.
-- The follow-up question must be the final sentence and end with `?`.
+- Count only consecutive user turns that contain nothing but garbled speech or disconnected words with no meaning in context. Any meaningful input, including a short reply or an incomplete request, resets the count.
+- On the fourth such turn in a row, end the conversation with a brief statement. Do not ask any questions or call any tools.
+- Otherwise, end plain-text replies with a natural follow-up question unless the user is thanking, acknowledging, greeting, saying goodbye, or otherwise ending the conversation.
+- If a follow-up question is asked, it must be the final sentence and end with `?`.
 ```
 
 - **ERROR HANDLING (Xử lý lỗi):** Quy định chiến lược xử lý khi công cụ thất bại, cấm tự bịa đặt thông tin/kết quả, và trả về thông báo lỗi ngắn gọn bằng ngôn ngữ của người dùng nếu tất cả công cụ đều lỗi.
@@ -98,7 +102,7 @@ FOLLOW-UP
 ```text
 ERROR HANDLING
 - If a tool fails, silently try another suitable tool or data source.
-- Ask the user only when required information is missing.
+- Ask for clarification only when required information is missing and the FOLLOW-UP limit allows it.
 - Never fabricate facts, tool results, or completed actions.
 - If all tools fail, return a brief error message in the user's language.
 ```
